@@ -80,10 +80,94 @@ Uten internett hjalp ikke, jeg fikk istedet en DNS connection feilmelding. Jeg g
 ## Sjekkpunkt D
 ### Fra ER diagram til database.
 
-Jeg startet med å installere **SQL Server 2025**, og **SQL Server Management Studio**.
+Jeg startet med å installere **SQL Server 2025**, og **SQL Server Management Studio**(SSMS).
 
-Jeg fulgte installasjonen på begge, og jeg ga databasen navnet **OnettDB**.
+Jeg fulgte installasjonen på begge, og jeg ga sql serveren instans navnet: OnettDB og når jeg logget inn under denne instansen så ga jeg databasen navnet **OnettDB**.
+
+![alt text](sqlservermanagementonettDB.PNG)
+
+*Slik så resultatet ut på **SSMS***
+
+Nå skulle jeg bruke [ER-Diagramet](#er-diagram) jeg lagde tidligere, jeg startet med å eksportere diagramet jeg hadde laget på nettsiden til en SQL fil, denne kunne lage tabellene som jeg hadde laget i ER-diagramet.
+
+Uten at jeg manuelt trengte å plotte inn syntaksen igjen.
+
+Når jeg skulle kjøre den eksporterte filen fikk jeg feilmelding.
+![alt text](SKJERMSQLFEILMELDING.PNG)
+
+Jeg rettet på dette i DBdiagram før jeg eksporterte det jeg måtte endre var:
+
+```dbml
+Ref fk_Supportsaker_AnsattID_Ansatte {
+	Supportsaker.AnsattID > Ansatte.AnsattID [ delete: no action, update: no action ]
+}
+```
+
+Dette var det som stod før:
+```dbml
+Ref fk_Ansatte_AnsattID_Supportsaker {
+    Ansatte.AnsattID > Supportsaker.AnsattID [ delete: no action, update: no action ]
+}
+```
+*Det jeg hadde skrevet funket i DBdiagrammet men under eksporteringen så ble relasjonen ødelagt.*
+
+Når jeg så eksporterte til SQL, og kjørte denne gangen, så ble tabellene mine laget med riktige relajsoner.
+
+**I det visuelle diagram verktøey på SSMS så det da slik ut:**
+![alt text](VisueltDiagramFraSSMS.PNG)
+
+*Her ser vi at koblingene er like som ER-diagramet jeg lagde.*
+
+Det som gjenstod nå var å kjøre test data inn i Databasen.
+
+Jeg startet med kunder her skrev jeg inn:
+
+![alt text](KunderDatabase.PNG)
+*Som vi ser på dette bildet så kom det opp en feilmelding*
+
+Det viste seg at SQL blokkerer muligheten til å manuelt plotte inn en ID.
+Etter litt googling så fant jeg ut at jeg må kjøre
+
+```sql
+SET  IDENTITY_INSERT Kunder ON 
+```
+
+og så etterpå 
+
+```sql
+SET  IDENTITY_INSERT Kunder OFF
+```
+
+Resultatet var da dette:
+
+![alt text](idinsertoffon.PNG)
+
+*Jeg kjørte koden, og fikk ingen feilmelding*
+
+![alt text](KunderData.PNG)
+
+*Når jeg så sjekket, så ser jeg at Kunde Dataen har blitt registrert i tabellen.*
+
+*Jeg fant senere ut at jeg ikke trenger å legge til KundeID manuelt, da jeg har increment på. Det var derfor jeg også ble blokkert fra å sette inn identity insert. KundeID ble generert fra 0, jeg la til flere brukere uten å spesifisere kundeID, og de fortatte fra tallet jeg hadde plottet inn manuelt.*
 
 
+Jeg plottet inn for resten av tabellene:
+````sql 
+SELECT*
+FROM tabellnavn;
+````
 
 
+#### Flere Kunder:
+![alt text](flerekunder.PNG)
+
+*Resultatet av spørringen ovenfor der tabellnavn er erstattet med Kunder*
+#### Flere Ansatte:
+![alt text](flereansatte.PNG)
+
+*Resultatet av spørringen ovenfor der tabellnavn er erstattet med Ansatte*
+
+#### Flere Supportsaker og minst én kunde med mer enn én supportsak:
+![alt text](<supportsaker og en kunde mer mer enn en support.PNG>)
+
+*Resultatet av spørringen ovenfor der tabellnavn er erstattet med Supportsaker*
