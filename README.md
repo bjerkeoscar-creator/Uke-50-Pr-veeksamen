@@ -64,6 +64,8 @@ Jeg feilsøkte ved å sette opp nettstedet på nytt i IIS manager, jeg verifiser
 
 Dette funket, og jeg kunne koble på Nettstedet på server og klient.
 
+Tanken med denne løsningen var at domenebrukerne fikk tilgang til standard siden som er hostet. Jeg tenkte derfor at disse mappene var satt opp rettighetsmessig slik at jeg kunne få tilgang til filene jeg hadde laget der, noe so funket.
+
 ![alt text](image-5.png)
 *Html og CSS filen jeg har hostet på server01 sett fra Klient01. Nettstedet var ikke på en domenebruker, men testet også der og jeg fikk tilgang. Skjermbildet er tatt fra lokalbruker for enkelthetsskyld.*
 
@@ -72,9 +74,9 @@ Dette funket, og jeg kunne koble på Nettstedet på server og klient.
 
 Siden oppgaven ønsket et tydelig DNS navn så koblet jeg igjen på nettstedet, etter å ha verifisert at det funket med DNS IP-en.
 
-Jeg lagde en ny binding kalt **hjemmeside.onett.com**, når jeg skrev inn denne URLen så kom jeg til domenesalgsside. Jeg koblet derfor av internettet på ruteren mellom server01, og klienten. Slik at det ikke ble noen avbrytelser som dette.
+Jeg lagde en ny binding kalt **hjemmeside.onett.com**, når jeg skrev inn denne URLen så kom jeg til domenesalgsside. Jeg koblet derfor av internettet på ruteren mellom server01, og klienten. Slik at det ikke ble noen avbrytelser som dette, senere så endret jeg domenenavnet til ** www.123.Onett.com**(For å unngå denne siden.)
 
-Uten internett hjalp ikke, jeg fikk istedet en DNS connection feilmelding. Jeg gikk dermed videre på oppgaven, og fikk eventuelt feilsøke dette senere dersom jeg fikk tid.
+Uten internett hjalp ikke, jeg fikk istedet en DNS_probe_started. Siden hostingen i seg selv funket så  gikk jeg videre på oppgaven, og fikk eventuelt feilsøke dette senere dersom jeg fikk mer tid.
 
 
 ## Sjekkpunkt D
