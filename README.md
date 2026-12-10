@@ -171,3 +171,46 @@ FROM tabellnavn;
 ![alt text](<supportsaker og en kunde mer mer enn en support.PNG>)
 
 *Resultatet av spørringen ovenfor der tabellnavn er erstattet med Supportsaker*
+
+Videre så skulle jeg filtrere tabellen.
+Her skrev jeg inn 
+```sql 
+SELECT*
+FROM Supportsaker
+WHERE Status='Behandles';
+```
+![alt text](image-8.png)
+
+*Resultatet av spørringen, her ser vi at sakene har blitt filtrert til de som behandles.*
+
+Videre så lagde jeg en sortering der jeg kunne se Kategori navn, Tittel på sak, Status og Kunde Navn.
+I denne spørringen så brukte jeg:
+
+```sql 
+SELECT Supportsaker.SakID, Kategori.KategoriNavn, Supportsaker.Tittel, Supportsaker.Status, Kunder.KundeNavn
+FROM Supportsaker
+INNER JOIN Kunder ON Supportsaker.KundeID = Kunder.KundeID
+INNER JOIN Kategori on Supportsaker.KategoriID = Kategori.KategoriID;
+```
+Her ser vi SELECT hvor jeg velger spesifikke rader fra tabellen Supportsaker, de radene som jeg har valgt som ikke er i Supportsaker blir funnet ved at jeg bruker INNER JOIN .
+
+Resultatet av denne spørringen ser slik ut:
+
+![alt text](INNERJOIN.PNG)
+
+*Her ser vi at informasjonen fra de tre forskjellige tabellene kan samles sammne for å gi mer informasjon om en Supportsak*
+
+
+Supportsaker er brukt som hovedtabellen hvor tabellene kategori, og kunder kobles sammen. 
+Det er to primærnøkkeler som brukes i JOIN dette er KundeID og KategoriID, feltene kobles sammen fordi disse primærnøklene er koblet sammen som fremmednøkler i Supportsaker.
+
+SakID er primærnøkkelen i Supportsaker men denne blir ikke brukt i selve JOIN forespørselen.
+
+![alt text](image-9.png)
+
+*Som vi ser på ER-diagrammet så er Kunder, Kategori og Ansatte sin primærnøkkel koblet som fremmed nøkkel til supportsaker.*
+
+Jeg glemte å ta med Ansatte i spørringen jeg la derfor til dette som så slik ut:
+
+![alt text](medansatt.PNG)
+*Her ser vi også at Ansatt Navn kan bli filtrert inn i spørringen på grunn av koblingen til Primærnøkell på ansatt tabell til Supportsaker.*
