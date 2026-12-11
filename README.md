@@ -1,4 +1,4 @@
-# Uke-50-Pr-veeksamen
+# Uke-50-Prøveeksamen
 
 ## Sjekkpunkt A
 
@@ -60,11 +60,11 @@ Jeg la til nettsiden onett, og kjørte denne.
 
 Jeg hadde problemer, med å få dette til å funke, bruker var ikke autorisert.
 
-Jeg feilsøkte ved å sette opp nettstedet på nytt i IIS manager, jeg verifiserte også om porten var okkupert, jeg så etterhvert på default website jeg brukte samme windows filsti, og samme port, siden klienten får kommunisert med denne. Jeg flyttet min onett HTML og CSS fil hit, og jeg brukte port 80 slik som default web site, altså HTTP protokollen.
+Jeg feilsøkte ved å sette opp nettstedet på nytt i IIS manager, jeg verifiserte også om porten var okkupert, jeg så etterhvert på default website jeg brukte samme windows fil sti, og samme port, siden klienten får kommunisert med denne. Jeg flyttet min onett HTML og CSS fil hit, og jeg brukte port 80 slik som default web site, altså HTTP protokollen.
 
 Dette funket, og jeg kunne koble på Nettstedet på server og klient.
 
-Tanken med denne løsningen var at domenebrukerne fikk tilgang til standard siden som er hostet. Jeg tenkte derfor at disse mappene var satt opp rettighetsmessig slik at jeg kunne få tilgang til filene jeg hadde laget der, noe so funket.
+Tanken med denne løsningen var at domene brukerne fikk tilgang til standard siden som er hostet. Jeg tenkte derfor at disse mappene var satt opp rettighetsmessig slik at jeg kunne få tilgang til filene jeg hadde laget der, noe so funket.
 
 ![alt text](image-5.png)
 *Html og CSS filen jeg har hostet på server01 sett fra Klient01. Nettstedet var ikke på en domenebruker, men testet også der og jeg fikk tilgang. Skjermbildet er tatt fra lokalbruker for enkelthetsskyld.*
@@ -74,9 +74,23 @@ Tanken med denne løsningen var at domenebrukerne fikk tilgang til standard side
 
 Siden oppgaven ønsket et tydelig DNS navn så koblet jeg igjen på nettstedet, etter å ha verifisert at det funket med DNS IP-en.
 
-Jeg lagde en ny binding kalt **hjemmeside.onett.com**, når jeg skrev inn denne URLen så kom jeg til domenesalgsside. Jeg koblet derfor av internettet på ruteren mellom server01, og klienten. Slik at det ikke ble noen avbrytelser som dette, senere så endret jeg domenenavnet til ** www.123.Onett.com**(For å unngå denne siden.)
+Jeg lagde en ny binding kalt **hjemmeside.onett.com**, når jeg skrev inn denne URLen så kom jeg til domene salgsside. Jeg koblet derfor av internettet på ruteren mellom server01, og klienten. Slik at det ikke ble noen avbrytelser som dette, senere så endret jeg domenenavnet til " www.123.Onett.com"(For å unngå denne siden.)
 
 Uten internett hjalp ikke, jeg fikk istedet en DNS_probe_started. Siden hostingen i seg selv funket så  gikk jeg videre på oppgaven, og fikk eventuelt feilsøke dette senere dersom jeg fikk mer tid.
+
+**nettleser → DNS-navn → IP-adresse → port 80 → IIS → nettside**
+
+Dette var ønsket resultat av IIS.
+
+Når bruker taster inn et domenenavn så tar DNS server seg av omdirigeringen til den riktige IP-en koblet til domenet. I mitt tilfelle ville dette vært 192.168.1.10, siden LAB pcen som også fungerer som DNS server. så tar den av seg denne omdirigeringen til seg selv i dette tilfellet.
+
+I tilfellet på min IIS så er ikke trafikken kryptert, og vanlig HTTP blir brukt altså **port 80**. På serveren så venter IIS, på denne spesifikke port 80 requesten, og siden jeg har skrudd av den standarde nettsiden som er på IIS (som også brukte port 80), og plassert min html fil(fjernet den standarde) i mappen, så kunne jeg dermed åpne denne html filen gjennom det lokale domene nettverket.
+
+Siden jeg ikke fikk tilgang til min nettside med domenet så ble min kjede seende slik ut:
+
+**nettleser → IP-adresse → port 80 → IIS → nettside**
+
+I mitt tilfelle så var det noe som ikke fungerte med omdirigeringen av domenet, men om jeg tastet server IP-en direkte så funket det, og med unntak av DNS-navn så fulgte den samme kjede som ovenfor.
 
 
 ## Sjekkpunkt D
@@ -158,7 +172,9 @@ Jeg plottet inn for resten av tabellene:
 SELECT*
 FROM tabellnavn;
 ````
+Denne kommandoen leser dataen, fra en spesifikk tabell. 
 
+tabellnavn i dette tilfellet er en placeholder.
 
 #### Flere Kunder:
 ![alt text](flerekunder.PNG)
@@ -181,6 +197,8 @@ SELECT*
 FROM Supportsaker
 WHERE Status='Behandles';
 ```
+Denne kommandoen filtrerer dataen i tabellen, hvor de som er under behandling vises.
+
 ![alt text](image-8.png)
 
 *Resultatet av spørringen, her ser vi at sakene har blitt filtrert til de som behandles.*
@@ -216,3 +234,146 @@ Jeg glemte å ta med Ansatte i spørringen jeg la derfor til dette som så slik 
 
 ![alt text](medansatt.PNG)
 *Her ser vi også at Ansatt Navn kan bli filtrert inn i spørringen på grunn av koblingen til Primærnøkell på ansatt tabell til Supportsaker.*
+
+![alt text](SupportsakerSELECT.PNG)
+
+
+Nå skulle jeg bruke UPDATE på sak fra tabellen Supportasker, Her skulle jeg endre Status på Sak2 fra behandles til Ferdig Behandlet.
+
+Jeg skrev inn først:
+
+![alt text](selectSakBehandles.PNG)
+
+*Jeg sjekket at jeg tastet inn syntaksen riktig, her ser vi at jeg har filtrert med where der jeg har valgt den unike saken med SakID*
+
+Når jeg skal bruke update så ønsker jeg å være spesifik, og derfor bruke WHERE slik at bare den spesifikke raden i tabellen blir valgt, hvis jeg ikke gjør dette så kan alle alle Status verdiene på tabellen endres.
+
+Siden resultatet av denne spørringen var hva jeg ønsket så gikk jeg videre.
+
+Jeg endret spørringen til:
+
+![alt text](image-13.png)
+
+Her la jeg til UPDATE spesifiserte Supportsaker, dette lar meg bruke kommandoen SET Status(referer til raden jeg har laget) her endrer jeg verdien fra "Behandles" til "Ferdig Behandles", UPDATE med SET lar meg endre rader i tabeellen til spesifikke verdier.
+
+![alt text](oppdatertupdate.PNG)
+
+*Når jeg så filtrerte til denne saken igjen, så ser vi at denne supportsaken har blitt endret til Ferdig Behandlet, og at UPDATE fungerte.*
+## SQL fra klient
+
+Nå måtte jeg koble klient til SQL server. 
+Jeg startet med å åpne en port for klienten ved å åpne SQL server configuration tool og så videre trykket jeg:
+
+**SQL Server Network Configuration - protokoller for OnettDB - TCP/IP properties - IP Adressess**
+
+Jeg brukte samme statiske port **1433**, som jeg hadde gjort tidligere på en annen oppgave, dette er lettere å forholde seg til enn de dynamiske portene som er satt på som standard. Siden de dynamiske portene endrer seg med tid.
+
+Etter å ha åpnet porten så lagde jeg en regel på brannmuren:
+![alt text](WindowsDefenderRegel.PNG)
+
+
+Etter dette så testet jeg fra klient om TCP kan nå port **1433** på server.
+
+![alt text](image-10.png)
+
+Dette funket, her ser vi også at TCP forbindelsen fungerte, dermed vet jeg at klienten skal kunne få kontakt med server01. Dette gjør at dersom et problem oppstår så kan jeg bedre anta hva feilen skulle være.
+
+Nå skulle jeg bruke **SSMS** på klient pcen, for å videre koble til SERVER01 da kan jeg se gjennom databasen fra klient pcen.
+
+
+![alt text](DLgruppetilgangDB.PNG)
+
+Jeg oppretet to domenelokale ressursgrupper, jeg ga den global gruppen HR, bare tilgang til Readm med: DL-ONETTDB-R.
+
+Til den globale gruppen support ga jeg Read write tilgang.
+
+Ved å trykke:
+
+**Høyreklikk på Logins (under Security) - New Login... - Search (Ved Login name) - object types**
+
+Kom jeg hit:
+![alt text](<DLleggetilLogin Gruppetilgang.PNG>)
+
+Her så huket jeg av Groups slik at jeg kunne legge til mine DL grupper.
+ 
+Jeg la først til **DL-ONETTDB-R**, jeg ga så videre Read tilgang i Databasen.
+
+![alt text](readtilgangdbDLHR.PNG)
+
+*Her la jeg til rollen db_datareader, slik at bruker kan lese data.*
+
+![alt text](ServerTilgangFraDatabase.png)
+*Her kan Ole Nordmann, lese data fra databasen.*
+
+![alt text](olaingentilgang.png)
+*Her prøver å legge seg til i Ansatte, dette har han ikke tillatelse til.*
+
+Nå skulle jeg prøve den domenelokalegruppen, med read write tilgang, jeg gjorde det samme som over:
+
+**Høyreklikk på Logins (under Security) - New Login... - Search (Ved Login name) - object types**
+
+Her la jeg til **DL-ONETTDB-RW** som over.
+
+Videre denne gangen så huket jeg av read og write på user mapping.
+
+
+Jeg logget på en konto fra support, den globale gruppen support er koblet til den domenelokale gruppen med Read write tilgang på Databasen.
+
+![alt text](<RW TILGANG.PNG>)
+
+*Slik ble rolle medlemskapet på denne domenelokalegruppen.*
+
+Nå skulle jeg teste tilgangene til domenebrukeren i Support, i motsetning til HR så skal support ha mulighet til å legge til Ansatte i tabellen, så jeg startet med å teste dette.
+
+Jeg la til ansatte:
+
+![alt text](SaraTilgangLeggeTilAnsatte.png)
+![alt text](OPPDATERTANSATTEsara.png)
+
+Her ser vi at Sara fra Support i den domenelokale gruppen med RW fikk mulighet til å legge til seg selv som ansatt, og når jeg leser de ansatte med 
+```sql 
+SELECT*
+FROM Ansatte;
+```
+Så dukker Sara nå opp.
+
+Her ser vi at begge brukerene går gjennom autentisering (Logg inn), men bare en bruker har høy nok  autorisasjon(Rettigheter) til å både lese og skrive. Ola Nordmann fra HR blir autentisert og får mulighet til å lese med sitt autorisasjonsnivå.
+
+Sara Lie fra support blir autentistert og med hennes autoriasjonsnivå så får hun også muligheten til å både lese og skrive.
+
+## Feilsøking
+
+Under prosjektet, så brukte jeg localhost på domenet på nettsiden, når jeg skulle ha tilgang til html filen på server.
+
+Jeg hadde uvitende koblet av muligheten for min server01 å gjøre en localhost(loopback), jeg hadde under site bindings fjernet, min binding der IP-adressen er unassigned.
+
+Å bruke IP-adressen til server01 funket, jeg kunne dermed fortsatt nå server01 ved bruk av klient, og dersom jeg skulle sjekke på server01 måtte jeg også her taste inn IP-en.
+
+Løsningen var dermed å legge tilbake en site BInding med unassigned IP.
+
+Etter å ha googlet lærte jeg at å ha unassigned som verdi på site binding, så vil IIS lytte etter alle tilgjengelige nettverks grensesnitt, og dermed ha muligheten til å gjøre en loopback.
+
+
+## Restart og avslutning.
+
+Nå var jeg ferdig med det jeg hadde tid til.
+Jeg gjorde en kjapp undersøkelse av Oppsettet denne uken.
+
+### Jeg kan bekrefte at DNS fungerer
+
+![alt text](image-14.png)
+
+### Domenepålogging fungerer.
+[Jeg kan bekrefte at domenepålogging fungerer](#sql-fra-klient)
+
+### GPO-resultat
+
+![alt text](image-15.png)
+
+### IIS 
+
+![alt text](image-16.png)
+*Her ser vi at IIS fungerer, men jeg har bare muligheten til å nå nettsiden med Server IP*
+
+### SQL Server
+[Jeg kan bekrefe at SQL server fungerer.](#sql-fra-klient)
